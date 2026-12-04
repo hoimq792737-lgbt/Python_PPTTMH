@@ -1,0 +1,19 @@
+
+========================================================================
+Bài cơ bản tự đặt: ma trận 4×4 có tham số m
+========================================================================
+det A(0) = -8.0, det A(1) = -6.0 ⇒ det A(m) = 2·m + (-8) ⇒ suy biến khi m = 4
+Đối chiếu NumPy: det A(4) = 0.00e+00,  det A(0) = -8.0000
+rank A(4) = 3 (NumPy: 3) < 4;  rank A(3) = 4
+
+m = 3: b = [4. 4. 0. 3.]; phân loại: LinearSystemInfo(status='unique', rank_A=4, rank_Ab=4, n_unknowns=4)
+  Nghiệm Gauss–Jordan = [ 1.  2. -1.  1.];  NumPy = [ 1.  2. -1.  1.]
+
+m = 4: b = [4. 4. 0. 4.]; phân loại: LinearSystemInfo(status='infinite', rank_A=3, rank_Ab=3, n_unknowns=4)
+  Vector nhân v (cột của adj A) = [ 18. -12.   6.  -6.];  |A·v|max = 0.0e+00
+  t = -1.0: x = x₀ + t·v = [-17.  14.  -7.   7.], max|Ax − b| = 0.0e+00
+  t =  0.0: x = x₀ + t·v = [ 1.  2. -1.  1.], max|Ax − b| = 0.0e+00
+  t =  0.5: x = x₀ + t·v = [10. -4.  2. -2.], max|Ax − b| = 0.0e+00
+  t =  2.0: x = x₀ + t·v = [ 37. -22.  11. -11.], max|Ax − b| = 0.0e+00
+
+m = 4, b' = b + y (y là hàng của adj A): phân loại: LinearSystemInfo(status='none', rank_A=3, rank_Ab=4, n_unknowns=4)
