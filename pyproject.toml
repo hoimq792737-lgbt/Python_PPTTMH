@@ -1,0 +1,9 @@
+[project]
+name = "ch5-optimization"
+version = "0.1.0"
+description = "Chương 5 - Các bài toán tối ưu (Phương pháp toán cho Máy học)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
