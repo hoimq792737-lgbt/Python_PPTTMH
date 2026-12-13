@@ -11,24 +11,23 @@
 ### 0.1. Công cụ AI và phiên bản đã sử dụng
 | Phạm vi | Công cụ AI & Phiên bản | Vai trò sử dụng |
 |---|---|---|
-| **Phần A (`flow/`) & Pilot** | Google Antigravity Agent (Python 3.12.16) | Thiết kế quy trình 9 bước, bộ quy tắc, pilot Welford/matmul & sơ đồ `flow.png` |
-| **Chương 1 (`ch1_linear_algebra`)** | Claude (`claude-sonnet-5-5`, Claude Code cloud, 2026-12-04) | Sinh thư viện `mlmath.ch1`, 263 unit tests, 4 ví dụ & benchmark |
-| **Chương 2 (`ch2_vector_spaces`)** | Trợ lý AI tạo sinh (bản gốc `Cthuc*.py`) + Google Antigravity Agent (rà soát, sửa lỗi & chuẩn hóa 2026-12-08→13) | Cài đặt 17 công thức, sửa lỗi Matplotlib 3.11 & Cholesky, thí nghiệm CGS vs MGS |
-| **Chương 3 (`ch3_matrix_calculus`)** | Trợ lý AI tạo sinh (các script SymPy gốc) + Google Antigravity Agent (chuẩn hóa `matrix_calculus.py` & tests) | Bảng 10 công thức đạo hàm, sai phân tiến/trung tâm, Taylor 2D, 2 bài tự đặt |
-| **Chương 4 (`ch4_probability`)** | Google Antigravity Agent (Gemini 4 Carbon High) | Gia sư tự học, sinh 8 module xác suất không dùng hàm tắt, 4 biểu đồ & 13 test suites |
-| **Chương 5 (`ch5_optimization`)** | Trợ lý AI tạo sinh (bản gốc `code1..3.py`) + Claude (phiên rà soát & vá 5 lỗi thực tế) | Kiểm tra lồi, LP/QP, GD/Newton, Lagrange, Logistic L2 & 27 tests |
-| **Chương 6 (`ch6_estimation`)** | Google Antigravity Agent (Gemini 4 Carbon High) | Tái tạo nền tảng Ch.1–5, phân vị tự cài, CI, OLS, MLE, MAP, GGC & 8 test suites |
-| **Tích hợp (`integration/`, `solvers/`, `app.py`)** | Google Antigravity Agent (2026-12-08 → 2026-12-13) | Mini-pipeline C1 nối Ch.1→Ch.6, hợp nhất `solvers/` & `app.py` (34 dạng bài), `reflection.pdf` |
+| **Phần A (`flow/`) & Pilot** | Gemini 4 neon (Python 3.12.16) | Thiết kế quy trình 9 bước, bộ quy tắc, pilot Welford/matmul & sơ đồ `flow.png` |
+| **Chương 1 (`ch1_linear_algebra`)** | Claude-sonnet-5-5, GPT-6, Gemini 4 hydrogen | Sinh thư viện `mlmath.ch1`, 263 unit tests, 4 ví dụ & benchmark |
+| **Chương 2 (`ch2_vector_spaces`)** |  Gemini 4 neon  | Cài đặt 17 công thức, sửa lỗi Matplotlib 3.11 & Cholesky, thí nghiệm CGS vs MGS |
+| **Chương 3 (`ch3_matrix_calculus`)** | Gemini 4 hydrogen | Bảng 10 công thức đạo hàm, sai phân tiến/trung tâm, Taylor 2D, 2 bài tự đặt |
+| **Chương 4 (`ch4_probability`)** | Gemini 4 hydrogen | Gia sư tự học, sinh 8 module xác suất không dùng hàm tắt, 4 biểu đồ & 13 test suites |
+| **Chương 5 (`ch5_optimization`)** | GPT-6, Claude-sonnet5-5 | Kiểm tra lồi, LP/QP, GD/Newton, Lagrange, Logistic L2 & 27 tests |
+| **Chương 6 (`ch6_estimation`)** | Gemini 4 hydrogen | Tái tạo nền tảng Ch.1–5, phân vị tự cài, CI, OLS, MLE, MAP, GGC & 8 test suites |
+| **Tích hợp (`integration/`, `solvers/`, `app.py`)** | Gemini 4 neon high | Mini-pipeline C1 nối Ch.1→Ch.6, hợp nhất `solvers/` & `app.py` (34 dạng bài), `reflection.pdf` |
 
 ### 0.2. Bảng tỷ lệ % đóng góp của các thành viên trong nhóm *(Mục 2 — nhóm điền họ tên, MSSV & % thực tế tổng = 100% trước khi nộp)*
 | STT | Thành viên | MSSV | Phần công việc phụ trách | Công cụ AI sử dụng | Tỷ lệ đóng góp |
 |:---:|---|---|---|---|:---:|
-| 1 | ................................ | ................ | `chapters/ch4_probability/` và `chapters/ch6_estimation/` | ................................ | ......% |
-| 2 | ................................ | ................ | `README.md`, `chapters/ch1_linear_algebra/` và `integration/` | ................................ | ......% |
-| 3 | ................................ | ................ | `flow/prompt_templates.md`, `chapters/ch3_matrix_calculus/` và `reflection.pdf` | ................................ | ......% |
-| 4 | ................................ | ................ | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | ................................ | ......% |
-| 5 | ................................ | ................ | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | ................................ | ......% |
-| | **Tổng cộng** | | | | **100%** |
+| 1 | Lý Đức Huy | 079207000722 | `chapters/ch4_probability/` và `chapters/ch6_estimation/` | Gemini 4 hydrogen | 100% |
+| 2 | Nguyễn Đức Huy | 077207006340 | `README.md`, `chapters/ch1_linear_algebra/` và `integration/` | Claude5-5, Chatgpt 6, gemini 4 hydrogen | 100% |
+| 3 |Dương Thành Khôi | 077207000060 | `flow/prompt_templates.md`, `chapters/ch3_matrix_calculus/` và `reflection.pdf` | Gemini 4 hydrogen | 100% |
+| 4 | Mai Quý Hội | 079207022737 | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | Gemini 4 neon | 100% |
+| 5 | Phí Thành Công | 079207005394 | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | Claude5-5, Chatgpt6 | 100% |
 
 > **Nguyên tắc trung thực:** Mọi mục ghi nhận dưới đây đều theo **khung 8 trường của Phụ lục 9.1**. Những phần mã ban đầu ở Chương 2 và Chương 3 chưa lưu lịch sử hội thoại thô được đánh dấu minh bạch là `[ĐẶC TẢ TÁI LẬP TỪ MÃ NGUỒN]`; toàn bộ các mục lỗi & gỡ lỗi (`-R*`, `-DEBUG`) đều là **lỗi có thật phát hiện khi chạy kiểm thử thực tế**.
 
