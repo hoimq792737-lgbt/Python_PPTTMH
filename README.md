@@ -103,4 +103,3 @@ streamlit run app.py
 | 3 | ................................ | ................ | `flow/prompt_templates.md`, `chapters/ch3_matrix_calculus/` và `reflection.pdf` | ................................ | ......% |
 | 4 | ................................ | ................ | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | ................................ | ......% |
 | 5 | ................................ | ................ | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | ................................ | ......% |
-| | **Tổng cộng** | | | | **100%** |
