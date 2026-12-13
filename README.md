@@ -27,7 +27,7 @@ Python_PPTTMH/
 │   ├── ch2_vector_spaces/             # spec.md, src/, tests/, prompts.md, analysis.md, examples/Solve.py (16 tests)
 │   ├── ch3_matrix_calculus/           # spec.md, src/, tests/, prompts.md, analysis.md (6 tests)
 │   ├── ch4_probability/               # spec.md, src/, tests/, prompts.md, analysis.md, selfstudy.md (13 tests)
-│   ├── ch5_optimization/              # spec.md, src/, tests/, prompts.md, analysis.md (27 tests)
+│   ├── ch5_optimization/              # spec.md, src/, tests/, prompts.md, analysis.md (28 tests)
 │   └── ch6_estimation/                # spec.md, src/, tests/, prompts.md, analysis.md (8 tests)
 ├── integration/                       # Phần C1 — Mini-pipeline ML tích hợp Ch.1 → Ch.6
 │   ├── README.md                      # Mô tả luồng pipeline & kết quả thực nghiệm
@@ -76,13 +76,13 @@ streamlit run app.py
 
 | Hạng mục | Lệnh chạy | Kết quả đo thực tế |
 |---|---|---|
-| **Toàn bộ kiểm thử (1 lệnh duy nhất)** | `pytest` | **346 / 346 PASSED** (`~30s`) |
+| **Toàn bộ kiểm thử (1 lệnh duy nhất)** | `pytest` | **347 / 347 PASSED** (`~30s`) |
 | — Phần A Pilot (`flow/`) | `pytest flow/test_pilot.py` | **4 passed** |
 | — Chương 1 (`ch1_linear_algebra`) | `pytest chapters/ch1_linear_algebra/tests` | **263 passed** |
 | — Chương 2 (`ch2_vector_spaces`) | `pytest chapters/ch2_vector_spaces/tests` | **16 passed** |
 | — Chương 3 (`ch3_matrix_calculus`) | `pytest chapters/ch3_matrix_calculus/tests` | **6 passed** |
 | — Chương 4 (`ch4_probability`) | `pytest chapters/ch4_probability/tests` | **13 passed** |
-| — Chương 5 (`ch5_optimization`) | `pytest chapters/ch5_optimization/tests` | **27 passed** |
+| — Chương 5 (`ch5_optimization`) | `pytest chapters/ch5_optimization/tests` | **28 passed** |
 | — Chương 6 (`ch6_estimation`) | `pytest chapters/ch6_estimation/tests` | **8 passed** |
 | — Phần C1 (`integration/`) | `pytest integration/test_pipeline.py` | **1 passed** (Test acc `96.46%`, CI 95% `[91.25%, 98.61%]`) |
 | — Cụm hợp nhất (`tests/`) | `pytest tests/test_solvers_unified.py` | **8 passed** |

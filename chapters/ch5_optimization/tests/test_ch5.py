@@ -152,6 +152,25 @@ def test_unbalanced_transport_raises():
         solve_transportation([[1, 2]], [10], [5, 4])
 
 
+def test_open_transportation_adds_dummy_and_solves():
+    # Thừa cung: kho 1 có 30, kho 2 có 60 (tổng 90 > cầu 80) -> thêm cột thu giả lượng 10 (chi phí 0)
+    # Nghiệm tay: kho 1 gửi 20->col1 (80) & giữ 10 tại điểm thu giả (0); kho 2 gửi 35->col2 (105) + 25->col3 (50) = 235
+    cost = [[4, 6, 8], [5, 3, 2]]
+    res_sup = solve_transportation(cost, [30, 60], [20, 35, 25], allow_unbalanced=True)
+    assert res_sup["dummy_type"] == "dummy_demand"
+    assert res_sup["feasible"] and res_sup["shipment"].shape == (2, 4)
+    assert np.isclose(res_sup["shipment"][:, -1].sum(), 10.0)
+    assert np.isclose(res_sup["value"], 235.0)
+
+    # Thiếu cung: tổng cung 70 < tổng cầu 80 -> thêm hàng phát giả lượng 10 (chi phí 0)
+    # Nghiệm tay: kho 1 gửi 20->col1 (80) + 10->col2 (60); kho 2 gửi 15->col2 (45) + 25->col3 (50); nguồn giả bù 10->col2 (0) = 235
+    res_dem = solve_transportation(cost, [30, 40], [20, 35, 25], allow_unbalanced=True)
+    assert res_dem["dummy_type"] == "dummy_supply"
+    assert res_dem["feasible"] and res_dem["shipment"].shape == (3, 3)
+    assert np.isclose(res_dem["shipment"][-1, :].sum(), 10.0)
+    assert np.isclose(res_dem["value"], 235.0)
+
+
 def test_cutting_stock_optimal_waste_by_hand():
     # 4 thanh mẫu 1 (hao 1) + 3 thanh mẫu 3 (hao 1) = 7
     res = solve_cutting_stock([[2, 1, 0], [0, 1, 2]], [8, 6], [1, 2, 1])

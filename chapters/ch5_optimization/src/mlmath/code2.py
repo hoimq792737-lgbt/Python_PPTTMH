@@ -56,16 +56,34 @@ def solve_publisher_transport():
                                 bounds=[(0, None)] * 4)
 
 
-def solve_transportation(cost, supply, demand):
-    """Bài toán vận tải cân bằng; mỗi x[i,j] là lượng hàng vận chuyển."""
+def solve_transportation(cost, supply, demand, allow_unbalanced: bool = False):
+    """Bài toán vận tải cân bằng (mặc định) hoặc vận tải mở khi allow_unbalanced=True."""
     cost = np.asarray(cost, dtype=float)
     supply = np.asarray(supply, dtype=float)
     demand = np.asarray(demand, dtype=float)
     m, n = cost.shape
     if len(supply) != m or len(demand) != n:
         raise ValueError("Kích thước cung, cầu và ma trận chi phí không khớp.")
-    if not np.isclose(np.sum(supply), np.sum(demand)):
-        raise ValueError("Bài toán chưa cân bằng. Cần thêm điểm giả trước khi giải.")
+
+    total_supply = float(np.sum(supply))
+    total_demand = float(np.sum(demand))
+    dummy_type = "none"
+    if not np.isclose(total_supply, total_demand):
+        if not allow_unbalanced:
+            raise ValueError("Bài toán chưa cân bằng. Cần thêm điểm giả trước khi giải.")
+        diff = total_supply - total_demand
+        if diff > 0:
+            # Thừa cung -> thêm điểm thu giả (cột chi phí 0)
+            cost = np.hstack([cost, np.zeros((m, 1), dtype=float)])
+            demand = np.append(demand, diff)
+            dummy_type = "dummy_demand"
+        else:
+            # Thiếu cung -> thêm điểm phát giả (hàng chi phí 0)
+            cost = np.vstack([cost, np.zeros((1, n), dtype=float)])
+            supply = np.append(supply, -diff)
+            dummy_type = "dummy_supply"
+        m, n = cost.shape
+
     A_eq, b_eq = [], []
     for i in range(m):
         row = np.zeros((m, n))
@@ -81,6 +99,7 @@ def solve_transportation(cost, supply, demand):
                                b_eq=np.asarray(b_eq),
                                bounds=[(0, None)] * (m * n))
     res["shipment"] = res["x"].reshape(m, n)
+    res["dummy_type"] = dummy_type
     return res
 
 
