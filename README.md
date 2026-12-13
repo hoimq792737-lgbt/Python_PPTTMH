@@ -93,13 +93,14 @@ streamlit run app.py
 
 ## 4. Khai báo Công cụ AI & Bảng phân công thành viên (Mục 2)
 
-- **Công cụ AI & phiên bản đã sử dụng:** Claude (`claude-sonnet-5-5` cho Chương 1 & phiên rà soát Chương 5), Google Antigravity Agent / Gemini 4 Carbon High (cho Phần A, Chương 4, Chương 6, rà soát/chuẩn hóa Chương 2 & Chương 3, Phần C1 & C2). Chi tiết xem [`PROMPT_LOG.md`](PROMPT_LOG.md).
+- **Công cụ AI & phiên bản đã sử dụng:** Claude-sonnet-5-5, Chatgpt 6, Gemini 4 hydrogen, Gemini 4 neon.
+
 - **Bảng phân công & tỷ lệ % đóng góp thành viên *(các thành viên điền họ tên, MSSV, công cụ AI và % thực tế tổng = 100% trước khi nộp)*:**
 
 | STT | Thành viên | MSSV | Phần công việc phụ trách | Công cụ AI sử dụng | Tỷ lệ đóng góp |
 |:---:|---|---|---|---|:---:|
-| 1 | ................................ | ................ | `chapters/ch4_probability/` và `chapters/ch6_estimation/` | ................................ | ......% |
-| 2 | ................................ | ................ | `README.md`, `chapters/ch1_linear_algebra/` và `integration/` | ................................ | ......% |
-| 3 | ................................ | ................ | `flow/prompt_templates.md`, `chapters/ch3_matrix_calculus/` và `reflection.pdf` | ................................ | ......% |
-| 4 | ................................ | ................ | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | ................................ | ......% |
-| 5 | ................................ | ................ | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | ................................ | ......% |
+| 1 | Lý Đức Huy | 079207000722 | `chapters/ch4_probability/` và `chapters/ch6_estimation/` | Gemini 4 hydrogen | 100% |
+| 2 | Nguyễn Đức Huy | 077207006340 | `README.md`, `chapters/ch1_linear_algebra/` và `integration/` | Claude5-5, Chatgpt 6, gemini 4 hydrogen | 100% |
+| 3 |Dương Thành Khôi | 077207000060 | `flow/prompt_templates.md`, `chapters/ch3_matrix_calculus/` và `reflection.pdf` | Gemini 4 hydrogen | 100% |
+| 4 | Mai Quý Hội | 079207022737 | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | Gemini 4 neon | 100% |
+| 5 | Phí Thành Công | 079207005394 | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | Claude5-5, Chatgpt6 | 100% |
