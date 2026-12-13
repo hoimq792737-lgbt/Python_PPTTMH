@@ -69,7 +69,7 @@ except SingularMatrixError as e:
 - Số học `float64`, ngưỡng "bằng 0" tương đối 1e-12 (xem `spec.md`); ma trận điều kiện rất xấu có thể bị báo suy biến.
 - Chưa có số học hữu tỉ/chính xác, chưa hỗ trợ ma trận thưa hay nhiều chiều > 2.
 - Chưa kiểm chứng trên Python 3.10–3.12 và chưa cài từ môi trường sạch có Internet (xem phần bàn giao).
-- `PROMPT_LOG.md` chỉ ghi các sự kiện có thật trong phiên làm bài này; bạn cần bổ sung nhật ký của riêng mình.
+
 
 ## Đưa lên GitHub
 ```bash
@@ -78,4 +78,4 @@ git branch -M main
 git remote add origin https://github.com/<tên-bạn>/<tên-repo>.git
 git push -u origin main
 ```
-(Đề yêu cầu commit nhỏ, thường xuyên: hãy commit theo từng nhóm chức năng khi bạn đọc/hiểu mã.)
+
