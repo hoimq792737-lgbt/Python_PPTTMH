@@ -29,8 +29,6 @@
 | 4 | Mai Quý Hội | 079207022737 | `flow/flow.png`, `chapters/ch2_vector_spaces/` và `PROMPT_LOG.md` | Gemini 4 neon | 100% |
 | 5 | Phí Thành Công | 079207005394 | `flow/checklist.md`, `chapters/ch5_optimization/` và `flow/risks.md` | Claude5-5, Chatgpt6 | 100% |
 
-> **Nguyên tắc trung thực:** Mọi mục ghi nhận dưới đây đều theo **khung 8 trường của Phụ lục 9.1**. Những phần mã ban đầu ở Chương 2 và Chương 3 chưa lưu lịch sử hội thoại thô được đánh dấu minh bạch là `[ĐẶC TẢ TÁI LẬP TỪ MÃ NGUỒN]`; toàn bộ các mục lỗi & gỡ lỗi (`-R*`, `-DEBUG`) đều là **lỗi có thật phát hiện khi chạy kiểm thử thực tế**.
-
 ---
 
 ## 1. Phần A — Pilot Run (`flow/pilot_demo.py`)
