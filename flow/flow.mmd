@@ -1,0 +1,25 @@
+flowchart TD
+    S1["1. Đặc tả bài toán<br/>(Đầu vào, đầu ra, ký hiệu, biên → spec.md)"]
+    S2["2. Xác lập Oracle kiểm chứng<br/>(Tính tay, công thức đóng, bất biến, SciPy/NumPy)"]
+    QG1{{"QG1: Cổng Đặc tả & Oracle<br/>Đã có công thức + đáp án độc lập chưa?"}}
+    S3["3. Thiết kế Prompt có ngữ cảnh<br/>(Vai trò, ràng buộc cấm thư viện tắt, RULES.md)"]
+    S4["4. Sinh mã theo bước nhỏ<br/>(Từng hàm nhỏ + type hint + docstring → commit nhỏ)"]
+    S5["5. Đọc – Hiểu – Giải thích<br/>(Tự giải thích từng dòng, đối chiếu công thức toán)"]
+    QG2{{"QG2: Cổng Hiểu mã<br/>Sinh viên giải thích được toàn bộ thuật toán?"}}
+    S6["6. Kiểm chứng độc lập<br/>(Unit test, Oracle, property-based, biên, số học)"]
+    QG3{{"QG3: Cổng Kiểm chứng<br/>100% test PASS & sai số đạt ngưỡng?"}}
+    S7["7. Gỡ lỗi & Lặp có kiểm soát<br/>(Gửi traceback + đầu vào tối thiểu + kỳ vọng → ghi nguyên nhân gốc)"]
+    S8["8. Tái cấu trúc & Tài liệu hóa<br/>(Làm sạch mã, docstring, README, ví dụ chạy)"]
+    QG4{{"QG4: Cổng Definition of Done<br/>Đạt checklist.md & 1 lệnh pytest PASS?"}}
+    S9["9. Phản tư & Nhật ký Prompt<br/>(Trả lời phản biện, cập nhật PROMPT_LOG.md & analysis.md)"]
+
+    S1 --> S2 --> QG1
+    QG1 -- "Chưa đủ" --> S1
+    QG1 -- "Đạt" --> S3 --> S4 --> S5 --> QG2
+    QG2 -- "Chưa hiểu / AI viết sai công thức" --> S3
+    QG2 -- "Đã hiểu rõ" --> S6 --> QG3
+    QG3 -- "FAIL (Có lỗi toán / số học / biên)" --> S7
+    S7 -- "Cập nhật ràng buộc / sửa lỗi" --> S3
+    QG3 -- "PASS" --> S8 --> QG4
+    QG4 -- "Chưa đạt DoD" --> S8
+    QG4 -- "Đạt" --> S9
